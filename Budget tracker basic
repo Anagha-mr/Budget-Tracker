@@ -1,0 +1,38 @@
+def add_exp(expenses,desc,amt):
+    expenses.append({"Description":desc, "Amount":amt})
+    print(f"Added expense:{desc}, Amount:{amt}")
+def show_budget(budget,expenses):
+    print(f"Total budget:{budget}")
+    print("Expenses:")
+    for ex in expenses:
+        print(f"{ex['Description']}:{ex['Amount']}")
+    tsum=0
+    for ex in expenses:
+        tsum+=ex['Amount']
+    print(f"Total Budget spent: {tsum}")
+    balance=0
+    balance=budget-tsum
+    print(f"Remaining Budget: {balance}")
+    
+def main():
+    print("Welcome to the Budget tracker")
+    initial=float(input("Enter the initial budget"))
+    budget=initial
+    expenses=[]
+    while True:
+        print("Enter your choice:\n 1. Add your expense.\n 2. Show your expenses details.\n 3. Exit.\n")
+        ch=input("Enter your choice:")
+        if ch=="1":
+            desc=input("Enter the expense description:")
+            amt=float(input("Enter expense amount:"))
+            add_exp(expenses,desc,amt)
+        elif ch=="2":
+            show_budget(budget,expenses)
+        elif ch=="3":
+            print("Exiting.Thank you!")
+            break
+        else:
+            print("Invalid choice.")
+
+if __name__=="__main__":
+    main() 
